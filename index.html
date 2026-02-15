@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Rare Piece ✨</title>
+    <style>
+        :root { --primary: #ff4d94; --secondary: #a29bfe; }
+        body { 
+            background: #0f0c29; 
+            background: linear-gradient(to bottom, #24243e, #302b63, #0f0c29); 
+            height: 100vh; margin: 0; display: flex; flex-direction: column; 
+            align-items: center; justify-content: center; 
+            font-family: 'Segoe UI', sans-serif; 
+            overflow: hidden; color: white; transition: background 0.5s ease;
+        }
+
+        .container { position: relative; text-align: center; z-index: 10; width: 85%; max-width: 450px; }
+
+        .main-heart { 
+            font-size: 90px; cursor: pointer; transition: transform 0.2s; 
+            filter: drop-shadow(0 0 25px var(--primary)); 
+            animation: heartbeat 1.5s infinite; user-select: none; 
+            display: inline-block;
+        }
+        .main-heart:active { transform: scale(0.8); }
+        @keyframes heartbeat { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        #message-box { 
+            min-height: 150px; margin-top: 30px; padding: 25px; 
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); 
+            border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.3); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 17px; font-weight: 500; line-height: 1.6; 
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            color: #fff;
+        }
+        @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .confetti { position: absolute; pointer-events: none; z-index: 5; animation: fall 3s linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+        h1 { font-size: 26px; margin-bottom: 5px; background: linear-gradient(to right, #ff4d94, #a29bfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .hint { opacity: 0.6; font-size: 12px; margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>To My Bestie 💎</h1>
+        <p class="hint">Tap the heart to see our story...</p>
+        
+        <div class="main-heart" onclick="generateMagic()">💖</div>
+        
+        <div id="message-box">
+            Click to remember how we started... ✨
+        </div>
+    </div>
+
+    <script>
+        const content = [
+            "First year: “She has so much attitude.” \nAfter one week: “Ohhh… she’s actually my future best friend.” Plot twist of my degree life 😂",
+            "The day you came, asked my name, and sat beside me… that was the beginning of the most beautiful friendship of my life 🤍",
+            "You didn’t just sit beside me that day… you permanently booked the seat next to me for the next few years 😌💺",
+            "From walking half the distance after college to sharing endless talks, those simple moments became my favorite memories 💝",
+            "You were never just a friend… you were my bodyguard too 😄 If anyone proposed me, you stood beside me like a shield and warned them.",
+            "When I met with that incident and was admitted to the hospital, you came again and again… that’s when I realized true friendship isn’t about words, it’s about presence ❣️",
+            "You took care of me like family, not once, not twice, but always 💖",
+            "You supported me in love, you supported me in tough times, and even helped me financially when I needed it… I can never forget that 🫂",
+            "Not everyone who starts as a stranger becomes a lifetime friend. But you did 💕",
+            "In a world full of jealous girls… God said, 'Let me create one rare piece', and that’s you 😌💫",
+            "Thank you for standing with me in my weakest days and celebrating with me in my happiest moments 💞",
+            "I don’t know how you do it… but your heart is so clean. No jealousy, only love and support 🥺🤍",
+            "If I had to choose my degree life’s best memory, it would always be YOU. Lucky to have a friend like you forever ♥️",
+            "Chaalu iga masth chepina ni gurinchi eve ekkuva 😂"
+        ];
+
+        const bgColors = ['#24243e', '#3e243a', '#243e34', '#3e3a24', '#242b3e'];
+        let currentIndex = 0;
+
+        function generateMagic() {
+            const box = document.getElementById('message-box');
+            
+            // Cycle through background colors
+            const randomColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+            document.body.style.background = randomColor;
+
+            // Show messages in order
+            box.style.animation = 'none';
+            box.offsetHeight; 
+            box.style.animation = 'popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            box.innerText = content[currentIndex];
+
+            // Update index to next message
+            currentIndex = (currentIndex + 1) % content.length;
+
+            // Create explosion of icons
+            for (let i = 0; i < 25; i++) {
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            const icons = ['✨', '💖', '⭐', '🌸', '👯‍♀️', '🛡️', '🎓', '💎'];
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.innerText = icons[Math.floor(Math.random() * icons.length)];
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-20px';
+            confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            
+            document.body.appendChild(confetti);
+            
+            const duration = Math.random() * 2 + 2;
+            confetti.style.animationDuration = duration + 's';
+            
+            setTimeout(() => confetti.remove(), duration * 1000);
+        }
+    </script>
+</body>
+</html>
